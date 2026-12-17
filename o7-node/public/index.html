@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O7 – অ্যাপ শেয়ার</title>
+<title>O7 – ফাইল শেয়ার</title>
 <style>
 :root{--bg:#f5f6fb;--card:#fff;--text:#1b1d2a;--mute:#6b7087;--line:#e3e5f0;--brand:#6c4cf5;--brand2:#18b6e8;--danger:#e5484d}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1119;--card:#181b27;--text:#eceefa;--mute:#9297b1;--line:#262a3b}}
@@ -44,7 +44,7 @@ h1{font-size:24px;margin:0}.sub{color:var(--mute);font-size:14px;margin:0}
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo">O7</div><div><h1>O7</h1><p class="sub">অ্যাপ (APK) আপলোড করুন, শেয়ার করুন, ডাউনলোড করুন</p></div></header>
+<header><div class="logo">O7</div><div><h1>O7</h1><p class="sub">ফাইল আপলোড করুন, শেয়ার করুন, ডাউনলোড করুন</p></div></header>
 
 <div class="ext" id="ext">
   <div class="em">📲</div>
@@ -54,36 +54,48 @@ h1{font-size:24px;margin:0}.sub{color:var(--mute);font-size:14px;margin:0}
 
 <div class="drop" id="drop">
   <div style="font-size:38px">☁️</div>
-  <b id="dropTitle">APK ফাইল এখানে ছেড়ে দিন অথবা ট্যাপ করুন</b>
-  <span>শুধুমাত্র অ্যান্ড্রয়েড অ্যাপ (.apk)</span>
+  <b id="dropTitle">ফাইল এখানে ছেড়ে দিন অথবা ট্যাপ করুন</b>
+  <span>APK, ছবি, ভিডিও, PDF — যেকোনো ফাইল</span>
   <div class="prog" id="prog"><i id="progBar"></i></div>
-  <input type="file" id="file" accept=".apk,application/vnd.android.package-archive" multiple hidden>
+  <input type="file" id="file" multiple hidden>
 </div>
 
-<div class="bar"><input id="q" placeholder="অ্যাপ খুঁজুন…"></div>
+<div class="bar"><input id="q" placeholder="ফাইল খুঁজুন…"></div>
+<div class="tabs" id="tabs"></div>
 <div id="list"><div class="empty">লোড হচ্ছে…</div></div>
 </div>
 <div id="toast"></div>
 
 <script>
 const $ = id => document.getElementById(id);
-let files = [], query = '';
+const TABS = [['all','সব'],['image','ছবি'],['apk','APK'],['video','ভিডিও'],['other','অন্যান্য']];
+let files = [], filter = 'all', query = '';
 // আপলোডকারীর মুছে ফেলার টোকেন এই ব্রাউজারে জমা থাকে
 const tokens = JSON.parse(localStorage.getItem('o7tokens') || '{}');
+const qp=new URLSearchParams(location.search);
+if(qp.get('admin')){localStorage.setItem('o7admin',qp.get('admin'));history.replaceState(null,'','/')}
+const ADMIN=localStorage.getItem('o7admin')||'';
 
 const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); };
+const kind = f => /^image\/(png|jpe?g|gif|webp)$/.test(f.mime) ? 'image' : /\.apk$/i.test(f.name) ? 'apk' : f.mime.startsWith('video/') ? 'video' : 'other';
+const icon = f => ({apk:'🤖',video:'🎬'})[kind(f)] || (/\.pdf$/i.test(f.name)?'📕':/\.(zip|rar|7z)$/i.test(f.name)?'🗜️':/\.(mp3|wav|m4a)$/i.test(f.name)?'🎵':'📄');
 const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const size = b => b<1024 ? bn(b)+' B' : b<1048576 ? bn((b/1024).toFixed(1))+' KB' : b<1073741824 ? bn((b/1048576).toFixed(1))+' MB' : bn((b/1073741824).toFixed(2))+' GB';
 const date = ts => new Date(ts).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
 
+function renderTabs(){
+  $('tabs').innerHTML='';
+  TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(filter===k?' on':'');b.textContent=l;b.onclick=()=>{filter=k;renderTabs();render()};$('tabs').appendChild(b)});
+}
+
 function render(){
   const box=$('list'); box.innerHTML='';
-  const rows=files.filter(f=>(!query||f.name.toLowerCase().includes(query)));
-  if(!rows.length){box.innerHTML='<div class="empty">'+(files.length?'কোনো অ্যাপ পাওয়া যায়নি':'এখনও কোনো অ্যাপ নেই। প্রথম অ্যাপটি আপনিই আপলোড করুন!')+'</div>';return}
+  const rows=files.filter(f=>(filter==='all'||kind(f)===filter)&&(!query||f.name.toLowerCase().includes(query)));
+  if(!rows.length){box.innerHTML='<div class="empty">'+(files.length?'কোনো ফাইল পাওয়া যায়নি':'এখনও কোনো ফাইল নেই। প্রথম ফাইলটি আপনিই আপলোড করুন!')+'</div>';return}
   rows.forEach(f=>{
     const el=document.createElement('div');el.className='item';
     const th=document.createElement('div');th.className='thumb';
-    th.textContent='🤖';
+    if(kind(f)==='image'){const im=document.createElement('img');im.loading='lazy';im.src='/p/'+f.id;th.appendChild(im)}else th.textContent=icon(f);
     const m=document.createElement('div');m.className='meta';
     const n=document.createElement('div');n.className='name';n.textContent=f.name;
     const i=document.createElement('div');i.className='info';i.textContent=`${size(f.size)} · ${date(f.ts)} · ⬇ ${bn(f.downloads)}`;
@@ -93,7 +105,7 @@ function render(){
     d.addEventListener('click',()=>setTimeout(load,1500));
     const s=document.createElement('button');s.className='btn ghost';s.textContent='শেয়ার';s.onclick=()=>share(f);
     a.append(d,s);
-    if(tokens[f.id]){const x=document.createElement('button');x.className='btn red';x.textContent='মুছুন';
+    if(tokens[f.id]||ADMIN){const x=document.createElement('button');x.className='btn red';x.textContent='মুছুন';
       x.onclick=()=>{ if(x.dataset.ok) del(f); else {x.dataset.ok=1;x.textContent='নিশ্চিত?';setTimeout(()=>{x.textContent='মুছুন';delete x.dataset.ok},3000)} };
       a.appendChild(x)}
     el.append(th,m,a);box.appendChild(el);
@@ -102,20 +114,18 @@ function render(){
 
 function share(f){
   const link=location.origin+'/d/'+f.id;
-  if(navigator.share) navigator.share({title:f.name,text:'O7 থেকে অ্যাপ: '+f.name,url:link}).catch(()=>{});
+  if(navigator.share) navigator.share({title:f.name,text:'O7 থেকে ফাইল: '+f.name,url:link}).catch(()=>{});
   else if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>toast('লিংক কপি হয়েছে ✓'),()=>prompt('লিংক কপি করুন',link));
   else prompt('লিংক কপি করুন',link);
 }
 
 async function del(f){
-  const r=await fetch('/api/files/'+f.id,{method:'DELETE',headers:{'x-token':tokens[f.id]}});
-  if(r.ok){delete tokens[f.id];localStorage.setItem('o7tokens',JSON.stringify(tokens));toast('অ্যাপ মুছে ফেলা হয়েছে');load()}else toast('মুছতে সমস্যা হয়েছে');
+  const r=await fetch('/api/files/'+f.id,{method:'DELETE',headers:{'x-token':tokens[f.id]||'','x-admin':ADMIN}});
+  if(r.ok){delete tokens[f.id];localStorage.setItem('o7tokens',JSON.stringify(tokens));toast('ফাইল মুছে ফেলা হয়েছে');load()}else toast('মুছতে সমস্যা হয়েছে');
 }
 
-function upload(all){
-  const list=all.filter(f=>/\.apk$/i.test(f.name));
-  if(list.length<all.length) toast('❌ শুধু .apk ফাইল গ্রহণযোগ্য');
-  if(!list.length){$('file').value='';return}
+function upload(list){
+  if(!list.length) return;
   const fd=new FormData(); list.forEach(f=>fd.append('files',f));
   const xhr=new XMLHttpRequest(), t=$('dropTitle'), old=t.textContent;
   $('prog').style.display='block'; $('progBar').style.width='0';
@@ -144,7 +154,7 @@ inp.onchange=()=>upload([...inp.files]);
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>upload([...e.dataTransfer.files]));
 $('q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
-load();
+renderTabs(); load();
 fetch('/api/extractor').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
   $('ext').style.display='flex';
   $('extInfo').textContent='ফোনের যেকোনো অ্যাপের APK বের করুন · সাইজ '+size(j.size)+' · ইনস্টলের জন্য "অজানা উৎস" অনুমতি দিন';
