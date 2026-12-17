@@ -6,7 +6,7 @@ const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const MAX_MB = Number(process.env.MAX_MB || 500);      // সর্বোচ্চ ফাইল সাইজ (MB)
-const ADMIN_KEY = process.env.ADMIN_KEY || '';          // মালিকের গোপন কী (যেকোনো ফাইল মুছতে পারবে)
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'O7'; // অ্যাডমিন পাসওয়ার্ড (Render-এর Environment-এ বদলানো যাবে)
 // ফাইল ও তথ্য যেখানে জমা হবে। Render-এ Persistent Disk দিলে DATA_DIR=/data সেট করুন
 const DATA_DIR = process.env.DATA_DIR || __dirname;
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
@@ -30,6 +30,21 @@ const upload = multer({
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1);
+
+// অ্যাডমিন যাচাই: পাসওয়ার্ড সার্ভারে মেলানো হয়। ১০ বার ভুল হলে ১০ মিনিট আটকে দেওয়া হয়
+const sha = v => crypto.createHash('sha256').update(String(v)).digest();
+const fails = new Map();
+function adminOnly(req, res, next) {
+  const r = fails.get(req.ip) || { n: 0, t: Date.now() };
+  if (Date.now() - r.t > 600000) { r.n = 0; r.t = Date.now(); }
+  if (r.n >= 10) return res.status(429).json({ error: 'অনেকবার ভুল হয়েছে, কিছুক্ষণ পর আবার চেষ্টা করুন' });
+  let pw = '';
+  try { pw = decodeURIComponent(req.get('x-admin') || ''); } catch (e) {}
+  if (crypto.timingSafeEqual(sha(pw), sha(ADMIN_PASSWORD))) { fails.delete(req.ip); return next(); }
+  r.n++; fails.set(req.ip, r);
+  res.status(403).json({ error: 'ভুল পাসওয়ার্ড' });
+}
 app.use(express.static(path.join(__dirname, 'public')));
 
 // O7 APK Extractor অ্যাপ ডাউনলোড (app/ ফোল্ডারের ফাইল)
@@ -44,7 +59,9 @@ app.get('/extractor', (req, res) => {
   res.download(EXTRACTOR, 'O7-APK-Extractor.apk');
 });
 
-// ফাইলের তালিকা (মালিকের টোকেন পাঠানো হয় না)
+app.post('/api/admin/check', adminOnly, (req, res) => res.json({ ok: true }));
+
+// ফাইলের তালিকা (সবার জন্য, মালিকের টোকেন পাঠানো হয় না)
 app.get('/api/files', (req, res) => {
   const list = Object.values(db)
     .sort((a, b) => b.ts - a.ts)
@@ -52,14 +69,13 @@ app.get('/api/files', (req, res) => {
   res.json(list);
 });
 
-// আপলোড: যেকোনো ধরনের ফাইল
-app.post('/api/upload', upload.array('files', 20), (req, res) => {
+// আপলোড: শুধু অ্যাডমিন, যেকোনো ধরনের ফাইল
+app.post('/api/upload', adminOnly, upload.array('files', 20), (req, res) => {
   const out = (req.files || []).map(f => {
     const id = f.filename;
     const name = Buffer.from(f.originalname, 'latin1').toString('utf8').replace(/[\\/\0]/g, '_').slice(0, 200);
-    const token = crypto.randomBytes(16).toString('hex');
-    db[id] = { id, name, size: f.size, mime: f.mimetype, ts: Date.now(), downloads: 0, token, disk: id };
-    return { id, token };
+    db[id] = { id, name, size: f.size, mime: f.mimetype, ts: Date.now(), downloads: 0, disk: id };
+    return { id };
   });
   save();
   res.json(out);
@@ -87,12 +103,10 @@ app.get('/p/:id', (req, res) => {
   fs.createReadStream(path.join(UPLOAD_DIR, f.disk)).pipe(res);
 });
 
-// মুছে ফেলা: শুধু আপলোডকারী (টোকেন) অথবা মালিক (ADMIN_KEY) — আর কোনোভাবে ফাইল মুছে যায় না
-app.delete('/api/files/:id', (req, res) => {
+// মুছে ফেলা: শুধু অ্যাডমিন প্যানেল থেকে। কোনো অটোমেটিক মোছার সিস্টেম নেই
+app.delete('/api/files/:id', adminOnly, (req, res) => {
   const f = db[req.params.id];
   if (!f) return res.sendStatus(404);
-  const isAdmin = ADMIN_KEY && req.get('x-admin') === ADMIN_KEY;
-  if (!isAdmin && req.get('x-token') !== f.token) return res.sendStatus(403);
   fs.unlink(path.join(UPLOAD_DIR, f.disk), () => {});
   delete db[f.id]; save();
   res.sendStatus(204);
