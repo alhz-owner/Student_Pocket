@@ -5,39 +5,28 @@ const path = require('path');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
-const MAX_MB = Number(process.env.MAX_MB || 500); // সর্বোচ্চ ফাইল সাইজ (MB)
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
-const DB_FILE = path.join(__dirname, 'data.json');
+const MAX_MB = Number(process.env.MAX_MB || 500);      // সর্বোচ্চ ফাইল সাইজ (MB)
+const ADMIN_KEY = process.env.ADMIN_KEY || '';          // মালিকের গোপন কী (যেকোনো ফাইল মুছতে পারবে)
+// ফাইল ও তথ্য যেখানে জমা হবে। Render-এ Persistent Disk দিলে DATA_DIR=/data সেট করুন
+const DATA_DIR = process.env.DATA_DIR || __dirname;
+const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
+const DB_FILE = path.join(DATA_DIR, 'data.json');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 let db = {};
 try { db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); } catch (e) {}
-const save = () => fs.writeFile(DB_FILE, JSON.stringify(db), () => {});
+const save = () => {
+  const tmp = DB_FILE + '.tmp';
+  fs.writeFile(tmp, JSON.stringify(db), err => { if (!err) fs.rename(tmp, DB_FILE, () => {}); });
+};
 
 const upload = multer({
   storage: multer.diskStorage({
     destination: UPLOAD_DIR,
     filename: (req, file, cb) => cb(null, crypto.randomBytes(12).toString('hex'))
   }),
-  limits: { fileSize: MAX_MB * 1024 * 1024 },
-  // শুধু .apk ফাইল গ্রহণ করা হবে
-  fileFilter: (req, file, cb) => {
-    const name = Buffer.from(file.originalname, 'latin1').toString('utf8');
-    if (!/\.apk$/i.test(name)) return cb(new Error('NOT_APK'));
-    cb(null, true);
-  }
+  limits: { fileSize: MAX_MB * 1024 * 1024 }
 });
-
-// APK আসলে ZIP ফরম্যাট: ফাইলের শুরু "PK\x03\x04" দিয়ে হতে হবে
-function isZip(file) {
-  try {
-    const fd = fs.openSync(file, 'r');
-    const b = Buffer.alloc(4);
-    fs.readSync(fd, b, 0, 4, 0);
-    fs.closeSync(fd);
-    return b[0] === 0x50 && b[1] === 0x4b && b[2] === 3 && b[3] === 4;
-  } catch (e) { return false; }
-}
 
 const app = express();
 app.disable('x-powered-by');
@@ -63,45 +52,50 @@ app.get('/api/files', (req, res) => {
   res.json(list);
 });
 
-// আপলোড
+// আপলোড: যেকোনো ধরনের ফাইল
 app.post('/api/upload', upload.array('files', 20), (req, res) => {
-  const out = [];
-  (req.files || []).forEach(f => {
-    if (!isZip(f.path)) { fs.unlink(f.path, () => {}); return; }
+  const out = (req.files || []).map(f => {
     const id = f.filename;
     const name = Buffer.from(f.originalname, 'latin1').toString('utf8').replace(/[\\/\0]/g, '_').slice(0, 200);
     const token = crypto.randomBytes(16).toString('hex');
     db[id] = { id, name, size: f.size, mime: f.mimetype, ts: Date.now(), downloads: 0, token, disk: id };
-    out.push({ id, token });
+    return { id, token };
   });
   save();
-  if (!out.length) return res.status(400).json({ error: 'শুধুমাত্র সঠিক APK ফাইল আপলোড করা যাবে' });
   res.json(out);
 });
 app.use((err, req, res, next) => {
-  if (err.message === 'NOT_APK') return res.status(400).json({ error: 'শুধুমাত্র .apk ফাইল আপলোড করা যাবে' });
   if (err.code === 'LIMIT_FILE_SIZE') return res.status(413).json({ error: `ফাইল ${MAX_MB}MB এর বেশি বড় হতে পারবে না` });
   res.status(500).json({ error: 'আপলোড ব্যর্থ হয়েছে' });
 });
 
-// ডাউনলোড (শেয়ার লিংক: /d/ফাইলআইডি)
+// ডাউনলোড (শেয়ার লিংক: /d/ফাইলআইডি) — সবসময় ডাউনলোড হিসেবে যায়, ব্রাউজারে চলে না
 app.get('/d/:id', (req, res) => {
   const f = db[req.params.id];
   if (!f) return res.status(404).send('ফাইলটি পাওয়া যায়নি');
   f.downloads++; save();
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.type('application/vnd.android.package-archive');
   res.download(path.join(UPLOAD_DIR, f.disk), f.name);
 });
 
-// মুছে ফেলা (শুধু আপলোডকারী, টোকেন দিয়ে)
+// ছবির প্রিভিউ (শুধু নিরাপদ ইমেজ টাইপ)
+app.get('/p/:id', (req, res) => {
+  const f = db[req.params.id];
+  if (!f || !/^image\/(png|jpe?g|gif|webp)$/.test(f.mime)) return res.sendStatus(404);
+  res.setHeader('Content-Type', f.mime);
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  fs.createReadStream(path.join(UPLOAD_DIR, f.disk)).pipe(res);
+});
+
+// মুছে ফেলা: শুধু আপলোডকারী (টোকেন) অথবা মালিক (ADMIN_KEY) — আর কোনোভাবে ফাইল মুছে যায় না
 app.delete('/api/files/:id', (req, res) => {
   const f = db[req.params.id];
   if (!f) return res.sendStatus(404);
-  if (req.get('x-token') !== f.token) return res.sendStatus(403);
+  const isAdmin = ADMIN_KEY && req.get('x-admin') === ADMIN_KEY;
+  if (!isAdmin && req.get('x-token') !== f.token) return res.sendStatus(403);
   fs.unlink(path.join(UPLOAD_DIR, f.disk), () => {});
   delete db[f.id]; save();
   res.sendStatus(204);
 });
 
-app.listen(PORT, () => console.log(`O7 চালু হয়েছে: http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`O7 চালু হয়েছে: http://localhost:${PORT} | ডেটা: ${DATA_DIR}`));
