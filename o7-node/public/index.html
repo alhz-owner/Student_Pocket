@@ -1,210 +1,204 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>O7 – ফাইল শেয়ার</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O7 — Digital Store</title>
 <style>
-:root{--bg:#f5f6fb;--card:#fff;--text:#1b1d2a;--mute:#6b7087;--line:#e3e5f0;--brand:#6c4cf5;--brand2:#18b6e8;--danger:#e5484d}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1119;--card:#181b27;--text:#eceefa;--mute:#9297b1;--line:#262a3b}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-weight:700;font-size:20px;display:grid;place-items:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
-h1{font-size:24px;margin:0}.sub{color:var(--mute);font-size:14px;margin:0}
-.ext{display:none;gap:12px;align-items:center;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;border-radius:18px;padding:14px;margin-bottom:16px}
-.ext .em{font-size:34px}.ext .t{flex:1;min-width:0}.ext b{display:block;font-size:16px}.ext small{opacity:.9;font-size:13px}
-.ext a{background:#fff;color:#4a32c9;font-weight:700;border-radius:12px;padding:10px 16px;text-decoration:none;font-size:14px;white-space:nowrap}
-.drop{border:2px dashed var(--line);background:var(--card);border-radius:18px;padding:26px 16px;text-align:center;cursor:pointer}
-.drop.over{border-color:var(--brand)}
-.drop b{display:block;font-size:17px;margin:6px 0 2px}.drop span{color:var(--mute);font-size:14px}
-.prog{height:8px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden;display:none}
-.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2))}
-.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;display:inline-block}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
-.btn.red{background:transparent;color:var(--danger);border:1px solid var(--line)}
-.bar input,.field{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
-.bar{margin-bottom:12px}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tab{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;cursor:pointer}
-.tab.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
-.thumb{width:54px;height:54px;border-radius:12px;background:var(--bg);display:grid;place-items:center;font-size:26px;flex:none;overflow:hidden}
-.thumb img{width:100%;height:100%;object-fit:cover}
-.meta{flex:1;min-width:0}.name{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.info{color:var(--mute);font-size:13px}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.empty{text-align:center;color:var(--mute);padding:30px 10px}
-.ov{position:fixed;inset:0;background:rgba(8,10,18,.65);display:none;z-index:50;overflow:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(14px,env(safe-area-inset-bottom))}
-.panel{max-width:720px;margin:0 auto;background:var(--bg);border-radius:20px;padding:16px}
-.ph{display:flex;align-items:center;gap:8px;margin-bottom:14px}.ph h2{flex:1;margin:0;font-size:20px}
-.err{color:var(--danger);font-size:14px;min-height:20px;margin:8px 0}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1b1d2a;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
-#toast.show{opacity:1}
-@media(max-width:520px){.item{flex-wrap:wrap}.ext{flex-wrap:wrap}.ext a{width:100%;text-align:center}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header><div class="logo" id="logo">O7</div><div><h1>O7</h1><p class="sub">ফাইল ডাউনলোড ও শেয়ার করুন</p></div></header>
+:root{--bg:#08090D;--bg2:#11131B;--tx:#fff;--tx2:#A1A1AA;--ac:#8b5cf6;--bd:#23252f;--ok:#34d399;--er:#f87171}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
+body:before{content:"";position:fixed;inset:-20% -10% auto;height:70vh;background:radial-gradient(50% 60% at 50% 0,color-mix(in srgb,var(--ac) 35%,transparent),transparent);pointer-events:none;z-index:-1}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.btn{background:var(--ac);color:#fff;padding:.7rem 1.3rem;border-radius:10px;font-weight:600;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.btn:disabled{opacity:.5;pointer-events:none}
+.btn.ghost{background:var(--bg2);border:1px solid var(--bd)}.btn.danger{background:#7f1d1d}.btn.sm{padding:.4rem .8rem;font-size:.85rem}
+input,select,textarea{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:.7rem .9rem;width:100%}
+label{display:block;color:var(--tx2);font-size:.85rem;margin:.9rem 0 .3rem}
+.wrap{max-width:1200px;margin:auto;padding:0 1.2rem}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);background:rgba(8,9,13,.7);border-bottom:1px solid var(--bd)}
+header .wrap{display:flex;align-items:center;gap:1rem;height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.mark{width:36px;height:36px;border-radius:50%;border:2px solid var(--ac);display:grid;place-items:center;font-size:.8rem;font-weight:800;box-shadow:0 0 18px color-mix(in srgb,var(--ac) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--ac) 40%,transparent);transition:transform .25s}
+.logo:active .mark{transform:scale(.88) rotate(-12deg)}
+nav{display:flex;gap:.2rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+nav button{padding:.5rem .8rem;border-radius:8px;color:var(--tx2);white-space:nowrap}
+nav button:hover,nav button.on{color:#fff;background:var(--bg2)}
+.hero{padding:clamp(3rem,10vw,7rem) 0 2rem;text-align:center}
+.hero h1{font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;letter-spacing:-.03em;max-width:14ch;margin:0 auto 1rem}
+.hero p{color:var(--tx2);max-width:46ch;margin:0 auto 1.8rem}
+.sbar{display:flex;gap:.6rem;max-width:620px;margin:auto}.sbar input{padding:1rem 1.2rem;border-radius:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:2.5rem 0}
+.glass{background:rgba(17,19,27,.7);border:1px solid var(--bd);border-radius:16px;backdrop-filter:blur(10px)}
+.stat{padding:1rem 1.2rem}.stat b{display:block;font-size:1.7rem}.stat span{color:var(--tx2);font-size:.85rem}
+.cats{display:flex;gap:.5rem;overflow-x:auto;padding:.3rem 0 1rem;scrollbar-width:none}
+.chip{padding:.5rem .9rem;border-radius:99px;background:var(--bg2);border:1px solid var(--bd);white-space:nowrap;color:var(--tx2)}
+.chip.on,.chip:hover{border-color:var(--ac);color:#fff}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1.2rem}.bar select{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.card{overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;text-align:left;display:block;width:100%}
+.card:hover{transform:translateY(-4px);border-color:var(--ac);box-shadow:0 14px 40px -12px color-mix(in srgb,var(--ac) 50%,transparent)}
+.thumb{aspect-ratio:16/10;background:var(--bg2) center/cover;display:grid;place-items:center;font-size:2.6rem;position:relative}
+.thumb .ext{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.6);border-radius:6px;padding:.1rem .5rem;font-size:.7rem}
+.cb{padding:.9rem}.cb h3{font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{color:var(--tx2);font-size:.8rem;margin:.2rem 0 .7rem}
+.sk{background:linear-gradient(90deg,var(--bg2),#1b1e29,var(--bg2));background-size:200% 100%;animation:sk 1.2s infinite;height:230px;border-radius:16px}@keyframes sk{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;color:var(--tx2);padding:3rem 0}
+.pager{display:flex;gap:.5rem;justify-content:center;margin:2rem 0}
+footer{color:var(--tx2);text-align:center;padding:3rem 0;font-size:.85rem}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.7);display:none;place-items:center;padding:1rem;backdrop-filter:blur(6px)}
+.modal.open{display:grid}.modal>div{width:min(640px,100%);max-height:92vh;overflow:auto;padding:1.4rem;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}}
+.prev{width:100%;max-height:340px;object-fit:contain;border-radius:12px;background:var(--bg2);margin-bottom:1rem}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1rem;margin:1rem 0;color:var(--tx2);font-size:.9rem}.kv b{color:#fff;font-weight:500}
+.dash{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;grid-template-columns:230px 1fr;animation:pop .3s}
+.dash.open{display:grid}
+.side{background:var(--bg2);border-right:1px solid var(--bd);padding:1rem;display:flex;flex-direction:column;gap:.2rem;overflow:auto}
+.side button{text-align:left;padding:.65rem .8rem;border-radius:9px;color:var(--tx2)}.side button.on,.side button:hover{background:#1b1e29;color:#fff}
+.main{padding:1.5rem;overflow:auto}.main h2{margin-bottom:1rem}
+.panel{padding:1.2rem;margin-bottom:1rem}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;padding:.6rem 0;border-bottom:1px solid var(--bd)}.row .g{flex:1;min-width:160px}
+.drop{border:2px dashed var(--bd);border-radius:16px;padding:2rem;text-align:center;color:var(--tx2);transition:.2s;cursor:pointer}.drop.over{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,transparent)}
+.prog{height:8px;background:var(--bg2);border-radius:9px;overflow:hidden;margin:.6rem 0}.prog i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.bars{display:flex;gap:.5rem;align-items:flex-end;height:120px}.bars div{flex:1;background:var(--ac);border-radius:6px 6px 0 0;min-height:4px;position:relative}.bars span{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:.7rem;color:var(--tx2)}
+.toasts{position:fixed;bottom:1rem;right:1rem;z-index:99;display:grid;gap:.5rem}
+.toast{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--ok);padding:.7rem 1rem;border-radius:10px;animation:pop .25s}.toast.er{border-left-color:var(--er)}
+.sw{display:flex;align-items:center;gap:.5rem;margin-top:.9rem;color:var(--tx2)}.sw input{width:auto}
+.mnav{display:none}
+@media(max-width:760px){.dash{grid-template-columns:1fr;grid-template-rows:auto 1fr}.side{flex-direction:row;overflow-x:auto;border:0;border-bottom:1px solid var(--bd)}.side button{white-space:nowrap}header .wrap{flex-wrap:wrap;height:auto;padding:.6rem 1.2rem}nav{width:100%;margin:0}.sbar{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="wrap"><div class="logo" id="logo" role="img" aria-label="O7"><div class="mark">O7</div><span id="sname">O7</span></div>
+<nav id="nav"></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>Your Digital World. One Destination.</h1><p>Explore, discover and download your favorite digital files with O7.</p>
+<form class="sbar" id="sform"><input id="q" type="search" placeholder="Search files, extensions, categories" aria-label="Search"><button class="btn">Explore Store</button></form></section>
+<div class="stats" id="stats"></div>
+<div class="cats" id="cats"></div>
+<div class="bar"><select id="sort" aria-label="Sort"><option value="">Newest</option><option value="oldest">Oldest</option><option value="downloads">Most Downloaded</option><option value="name">Name A-Z</option></select></div>
+<div class="grid" id="grid"></div><div class="pager" id="pager"></div>
+</main>
+<footer>© <span id="fname">O7</span></footer>
 
-<div class="ext" id="ext">
-  <div class="em">📲</div>
-  <div class="t"><b>O7 APK Extractor</b><small id="extInfo">ফোনের যেকোনো অ্যাপের APK বের করুন · ইনস্টলের জন্য "অজানা উৎস" অনুমতি দিন</small></div>
-  <a href="/extractor" download>অ্যাপ ডাউনলোড</a>
-</div>
+<div class="modal" id="m"><div class="glass" id="mb"></div></div>
+<div class="modal" id="login"><div class="glass" style="max-width:380px"><h2>O7 ADMIN ACCESS</h2>
+<form id="lform"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+<div class="sw"><input type="checkbox" id="showpw"><label for="showpw" style="margin:0">Show password</label></div>
+<p id="lerr" style="color:var(--er);min-height:1.5rem;margin-top:.6rem"></p>
+<div style="display:flex;gap:.6rem"><button class="btn" id="lbtn" style="flex:1">Log in</button><button type="button" class="btn ghost" data-close>Cancel</button></div></form></div></div>
 
-<div class="bar"><input id="q" placeholder="ফাইল খুঁজুন…"></div>
-<div class="tabs" id="tabs"></div>
-<div id="list"><div class="empty">লোড হচ্ছে…</div></div>
-</div>
-
-<!-- অ্যাডমিন প্যানেল: লোগোতে ৫ বার ক্লিক করলে খোলে -->
-<div class="ov" id="ov"><div class="panel">
-  <div class="ph"><h2>🔐 অ্যাডমিন প্যানেল</h2><button class="btn ghost" id="logout" hidden>লগআউট</button><button class="btn ghost" id="close">✕</button></div>
-  <div id="login">
-    <input class="field" type="password" id="pw" placeholder="পাসওয়ার্ড" autocomplete="off">
-    <div class="err" id="lerr"></div>
-    <button class="btn" id="enter">প্রবেশ করুন</button>
-  </div>
-  <div id="manage" hidden>
-    <div class="drop" id="drop">
-      <div style="font-size:34px">☁️</div>
-      <b id="dropTitle">ফাইল এখানে ছেড়ে দিন অথবা ট্যাপ করুন</b>
-      <span>যেকোনো ফাইল (APK, ছবি, ভিডিও, PDF…)</span>
-      <div class="prog" id="prog"><i id="progBar"></i></div>
-      <input type="file" id="file" multiple hidden>
-    </div>
-    <h3 style="margin:18px 0 10px">সব ফাইল (<span id="cnt"></span>)</h3>
-    <div id="alist"></div>
-  </div>
-</div></div>
-<div id="toast"></div>
+<div class="dash" id="dash"><aside class="side" id="side"></aside><section class="main" id="dmain"></section></div>
+<div class="toasts" id="toasts"></div>
 
 <script>
-const $ = id => document.getElementById(id);
-const TABS = [['all','সব'],['image','ছবি'],['apk','APK'],['video','ভিডিও'],['other','অন্যান্য']];
-let files = [], filter = 'all', query = '', PW = sessionStorage.getItem('o7pw') || '', adminOn = false;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let csrf=null,ST={type:'all',category:'',q:'',sort:'',page:1,loading:false};
+const ICON={apps:'📱',images:'🖼️',videos:'🎬',documents:'📄',audio:'🎧',archives:'🗜️',other:'📦'};
+const bytes=n=>{n=+n||0;const u=['B','KB','MB','GB','TB'];let i=0;while(n>=1024&&i<4){n/=1024;i++}return n.toFixed(i?1:0)+' '+u[i]};
+const date=s=>new Date(s.replace(' ','T')+'Z').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'});
+function toast(m,er){const t=document.createElement('div');t.className='toast'+(er?' er':'');t.textContent=m;$('#toasts').append(t);setTimeout(()=>t.remove(),4000)}
+async function api(p,o={}){const h={...(o.headers||{})};let b=o.body;if(b&&!(b instanceof FormData)){h['Content-Type']='application/json';b=JSON.stringify(b)}
+ if(csrf&&o.method&&o.method!=='GET')h['x-csrf-token']=csrf;
+ const r=await fetch(p,{method:o.method||'GET',headers:h,body:b,credentials:'same-origin'});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j}
+const open=id=>$(id).classList.add('open'),close=id=>$(id).classList.remove('open');
+document.addEventListener('click',e=>{if(e.target.matches('.modal')||e.target.matches('[data-close]'))e.target.closest('.modal').classList.remove('open')});
 
-const toast = m => { const t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); };
-const kind = f => /^image\/(png|jpe?g|gif|webp)$/.test(f.mime) ? 'image' : /\.apk$/i.test(f.name) ? 'apk' : f.mime.startsWith('video/') ? 'video' : 'other';
-const icon = f => ({apk:'🤖',video:'🎬'})[kind(f)] || (/\.pdf$/i.test(f.name)?'📕':/\.(zip|rar|7z)$/i.test(f.name)?'🗜️':/\.(mp3|wav|m4a)$/i.test(f.name)?'🎵':'📄');
-const bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
-const size = b => b<1024 ? bn(b)+' B' : b<1048576 ? bn((b/1024).toFixed(1))+' KB' : b<1073741824 ? bn((b/1048576).toFixed(1))+' MB' : bn((b/1073741824).toFixed(2))+' GB';
-const date = ts => new Date(ts).toLocaleDateString('bn-BD',{day:'numeric',month:'short',year:'numeric'});
-const hdr = () => ({'x-admin': encodeURIComponent(PW)});
-
-function renderTabs(){
-  $('tabs').innerHTML='';
-  TABS.forEach(([k,l])=>{const b=document.createElement('button');b.className='tab'+(filter===k?' on':'');b.textContent=l;b.onclick=()=>{filter=k;renderTabs();render()};$('tabs').appendChild(b)});
+// ---- public store ----
+const NAV=[['all','All Files'],['apps','Applications'],['images','Images'],['videos','Videos'],['documents','Documents']];
+$('#nav').innerHTML='<button data-t="home">Home</button>'+NAV.map(n=>`<button data-t="${n[0]}">${n[1]}</button>`).join('');
+$('#nav').onclick=e=>{const t=e.target.dataset.t;if(!t)return;ST.type=t==='home'?'all':t;ST.category='';ST.page=1;if(t==='home'){ST.q='';$('#q').value=''}load();if(t==='home')scrollTo({top:0});else $('#cats').scrollIntoView()};
+$('#sform').onsubmit=e=>{e.preventDefault();ST.q=$('#q').value.trim();ST.page=1;load();$('#cats').scrollIntoView()};
+$('#sort').onchange=e=>{ST.sort=e.target.value;ST.page=1;load()};
+async function boot(){
+ const s=await api('/api/settings');document.documentElement.style.setProperty('--ac',s.accent);$('#sname').textContent=s.website_name;$('#fname').textContent=s.website_name;document.title=s.website_name+' — Digital Store';
+ const t=await api('/api/stats');$('#stats').innerHTML=[['Files',t.total_files],['Applications',t.applications],['Images',t.images],['Videos',t.videos],['Downloads',t.total_downloads]].map(x=>`<div class="glass stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');
+ const c=await api('/api/categories');$('#cats').innerHTML=`<button class="chip ${ST.category?'':'on'}" data-c="">All</button>`+c.map(x=>`<button class="chip ${ST.category==x.id?'on':''}" data-c="${x.id}">${esc(x.icon)} ${esc(x.name)} (${x.file_count})</button>`).join('');
+ $('#cats').onclick=e=>{if(e.target.dataset.c===undefined)return;ST.category=e.target.dataset.c;ST.type='all';ST.page=1;load()};
 }
-
-function fill(box, rows, admin, emptyMsg){
-  box.innerHTML='';
-  if(!rows.length){box.innerHTML='<div class="empty">'+emptyMsg+'</div>';return}
-  rows.forEach(f=>{
-    const el=document.createElement('div');el.className='item';
-    const th=document.createElement('div');th.className='thumb';
-    if(kind(f)==='image'){const im=document.createElement('img');im.loading='lazy';im.src='/p/'+f.id;th.appendChild(im)}else th.textContent=icon(f);
-    const m=document.createElement('div');m.className='meta';
-    const n=document.createElement('div');n.className='name';n.textContent=f.name;
-    const i=document.createElement('div');i.className='info';i.textContent=`${size(f.size)} · ${date(f.ts)} · ⬇ ${bn(f.downloads)}`;
-    m.append(n,i);
-    const a=document.createElement('div');a.className='acts';
-    const d=document.createElement('a');d.className='btn';d.textContent='ডাউনলোড';d.href='/d/'+f.id;
-    const s=document.createElement('button');s.className='btn ghost';s.textContent='শেয়ার';s.onclick=()=>share(f);
-    a.append(d,s);
-    if(admin){const x=document.createElement('button');x.className='btn red';x.textContent='মুছুন';
-      x.onclick=()=>{ if(x.dataset.ok) del(f); else {x.dataset.ok=1;x.textContent='নিশ্চিত?';setTimeout(()=>{x.textContent='মুছুন';delete x.dataset.ok},3000)} };
-      a.appendChild(x)}
-    el.append(th,m,a);box.appendChild(el);
-  });
-}
-
-function render(){
-  const rows=files.filter(f=>(filter==='all'||kind(f)===filter)&&(!query||f.name.toLowerCase().includes(query)));
-  fill($('list'),rows,false,files.length?'কোনো ফাইল পাওয়া যায়নি':'এখনও কোনো ফাইল যোগ করা হয়নি');
-  if(adminOn){$('cnt').textContent=bn(files.length);fill($('alist'),files,true,'এখনও কোনো ফাইল নেই')}
-}
-
-function share(f){
-  const link=location.origin+'/d/'+f.id;
-  if(navigator.share) navigator.share({title:f.name,text:'O7 থেকে ফাইল: '+f.name,url:link}).catch(()=>{});
-  else if(navigator.clipboard) navigator.clipboard.writeText(link).then(()=>toast('লিংক কপি হয়েছে ✓'),()=>prompt('লিংক কপি করুন',link));
-  else prompt('লিংক কপি করুন',link);
-}
-
 async function load(){
-  try{ files=await (await fetch('/api/files')).json(); render(); }
-  catch(e){ $('list').innerHTML='<div class="empty">তালিকা লোড করা যায়নি</div>'; }
+ $('#grid').innerHTML='<div class="sk"></div>'.repeat(4);boot().catch(()=>{});
+ try{const p=new URLSearchParams({q:ST.q,type:ST.type,category:ST.category,sort:ST.sort,page:ST.page});const r=await api('/api/files?'+p);
+  $('#grid').innerHTML=r.files.length?r.files.map(card).join(''):'<div class="empty">No files match. Try another search or category.</div>';
+  $('#pager').innerHTML=r.pages>1?`<button class="btn ghost sm" ${r.page<2?'disabled':''} data-p="${r.page-1}">Previous</button><span style="align-self:center;color:var(--tx2)">${r.page} / ${r.pages}</span><button class="btn ghost sm" ${r.page>=r.pages?'disabled':''} data-p="${r.page+1}">Next</button>`:'';
+ }catch(e){$('#grid').innerHTML=`<div class="empty">${esc(e.message)}</div>`}
 }
+$('#pager').onclick=e=>{if(e.target.dataset.p){ST.page=+e.target.dataset.p;load();$('#cats').scrollIntoView()}};
+const thumb=f=>f.has_thumb?`background-image:url(/api/files/${f.id}/thumb)`:f.group==='images'&&f.extension!=='svg'?`background-image:url(/api/files/${f.id}/preview)`:'';
+const card=f=>`<button class="glass card" data-id="${f.id}"><div class="thumb" style="${thumb(f)}">${thumb(f)?'':ICON[f.group]}<span class="ext">${esc(f.extension)}</span></div><div class="cb"><h3>${esc(f.name)}</h3><div class="meta">${bytes(f.file_size)} · ${date(f.created_at)} · ${f.download_count} downloads</div><span class="btn sm">Download</span></div></button>`;
+$('#grid').onclick=async e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id;
+ if(e.target.closest('.btn')){location.href=`/api/files/${id}/download`;setTimeout(()=>boot(),1500);return}
+ try{const f=await api('/api/files/'+id);let pv='';const u=`/api/files/${id}/preview`;
+  if(f.group==='images'&&f.extension!=='svg')pv=`<img class="prev" src="${u}" alt="">`;else if(f.group==='videos'&&f.extension!=='mkv')pv=`<video class="prev" src="${u}" controls></video>`;else if(f.group==='audio')pv=`<audio src="${u}" controls style="width:100%;margin-bottom:1rem"></audio>`;else if(f.extension==='pdf')pv=`<iframe class="prev" style="height:340px;border:0" src="${u}" sandbox></iframe>`;else pv=`<div class="prev thumb" style="${thumb(f)};height:200px">${thumb(f)?'':ICON[f.group]}</div>`;
+  $('#mb').innerHTML=`${pv}<h2>${esc(f.name)}</h2><p style="color:var(--tx2)">${esc(f.description)||'No description.'}</p><div class="kv"><span>Extension</span><b>.${esc(f.extension)}</b><span>Size</span><b>${bytes(f.file_size)}</b><span>Uploaded</span><b>${date(f.created_at)}</b><span>Category</span><b>${esc(f.category||'—')}</b><span>Downloads</span><b>${f.download_count}</b></div><div style="display:flex;gap:.6rem"><a class="btn" id="dl" href="/api/files/${id}/download">Download</a><button class="btn ghost" data-close>Close</button></div><p id="derr" style="color:var(--er);margin-top:.6rem"></p>`;open('#m');
+  $('#dl').onclick=async e=>{e.preventDefault();const r=await fetch(`/api/files/${id}/download`);if(!r.ok){$('#derr').textContent=(await r.json().catch(()=>({}))).error||'Download failed.';return}
+   const b=await r.blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.original_filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);boot()};
+ }catch(er){toast(er.message,1)}};
 
-/* ---------- অ্যাডমিন ---------- */
-async function verify(pw){
-  const r=await fetch('/api/admin/check',{method:'POST',headers:{'x-admin':encodeURIComponent(pw)}});
-  if(r.ok) return;
-  let m='ভুল পাসওয়ার্ড'; try{m=(await r.json()).error||m}catch(e){}
-  throw new Error(m);
-}
-function showManage(on){
-  adminOn=on;
-  $('login').hidden=on; $('manage').hidden=!on; $('logout').hidden=!on;
-  if(on) render();
-}
-async function openAdmin(){
-  $('ov').style.display='block'; $('lerr').textContent=''; $('pw').value='';
-  if(PW){ try{ await verify(PW); showManage(true); return }catch(e){ PW=''; sessionStorage.removeItem('o7pw') } }
-  showManage(false); setTimeout(()=>$('pw').focus(),50);
-}
-function closeAdmin(){ $('ov').style.display='none'; }
-function logout(){ PW=''; sessionStorage.removeItem('o7pw'); showManage(false); closeAdmin(); toast('লগআউট হয়েছে'); }
-async function login(){
-  const pw=$('pw').value;
-  try{ await verify(pw); PW=pw; sessionStorage.setItem('o7pw',pw); $('lerr').textContent=''; showManage(true) }
-  catch(e){ $('lerr').textContent=e.message }
-}
+// ---- hidden admin entry: 5 logo clicks ----
+let clicks=0,timer;
+$('#logo').onclick=()=>{clicks++;clearTimeout(timer);timer=setTimeout(()=>clicks=0,1200);if(clicks>=5){clicks=0;enter()}};
+async function enter(){try{const m=await api('/api/admin/me');csrf=m.csrf;dash()}catch{open('#login');$('#pw').focus()}}
+$('#showpw').onchange=e=>$('#pw').type=e.target.checked?'text':'password';
+$('#lform').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';$('#lbtn').disabled=true;$('#lbtn').textContent='Checking…';
+ try{const r=await api('/api/admin/login',{method:'POST',body:{password:$('#pw').value}});csrf=r.csrf;$('#pw').value='';close('#login');dash()}catch(er){$('#lerr').textContent=er.message}
+ $('#lbtn').disabled=false;$('#lbtn').textContent='Log in'};
 
-// লোগোতে ৫ বার ক্লিক (প্রতিবার ১.৫ সেকেন্ডের মধ্যে)
-let clicks=0, ct;
-$('logo').onclick=()=>{ clicks++; clearTimeout(ct); ct=setTimeout(()=>clicks=0,1500); if(clicks>=5){clicks=0;openAdmin()} };
-$('close').onclick=closeAdmin; $('logout').onclick=logout; $('enter').onclick=login;
-$('pw').onkeydown=e=>{ if(e.key==='Enter') login() };
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeAdmin() });
-
-async function del(f){
-  const r=await fetch('/api/files/'+f.id,{method:'DELETE',headers:hdr()});
-  if(r.ok){toast('ফাইল মুছে ফেলা হয়েছে');load()}else toast('মুছতে সমস্যা হয়েছে');
-}
-
-function upload(list){
-  if(!list.length) return;
-  const fd=new FormData(); list.forEach(f=>fd.append('files',f));
-  const xhr=new XMLHttpRequest(), t=$('dropTitle'), old=t.textContent;
-  $('prog').style.display='block'; $('progBar').style.width='0';
-  xhr.upload.onprogress=e=>{ if(e.lengthComputable){const p=Math.round(e.loaded/e.total*100);$('progBar').style.width=p+'%';t.textContent='আপলোড হচ্ছে… '+bn(p)+'%'} };
-  xhr.onload=()=>{
-    $('prog').style.display='none'; t.textContent=old; $('file').value='';
-    if(xhr.status===200){ toast('✓ আপলোড সম্পন্ন'); load(); }
-    else { let m='আপলোড ব্যর্থ হয়েছে'; try{m=JSON.parse(xhr.responseText).error||m}catch(e){} toast('❌ '+m); }
-  };
-  xhr.onerror=()=>{$('prog').style.display='none';t.textContent=old;toast('❌ নেটওয়ার্ক সমস্যা')};
-  xhr.open('POST','/api/upload'); xhr.setRequestHeader('x-admin',encodeURIComponent(PW)); xhr.send(fd);
-}
-
-const drop=$('drop'), inp=$('file');
-drop.onclick=()=>inp.click();
-inp.onchange=()=>upload([...inp.files]);
-['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
-['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
-drop.addEventListener('drop',e=>upload([...e.dataTransfer.files]));
-$('q').oninput=e=>{query=e.target.value.trim().toLowerCase();render()};
-
-renderTabs(); load();
-fetch('/api/extractor').then(r=>r.ok?r.json():Promise.reject()).then(j=>{
-  $('ext').style.display='flex';
-  $('extInfo').textContent='ফোনের যেকোনো অ্যাপের APK বের করুন · সাইজ '+size(j.size)+' · ইনস্টলের জন্য "অজানা উৎস" অনুমতি দিন';
-}).catch(()=>{});
-</script>
-</body>
-</html>
+// ---- admin dashboard ----
+const TABS=[['overview','Overview'],['upload','Upload Files'],['files','Manage Files'],['cats','Categories'],['settings','Settings & Password'],['logout','Logout']];
+let tab='overview',cats=[];
+function dash(){open('#dash');$('#side').innerHTML=`<div class="logo" style="padding:.4rem .8rem 1rem"><div class="mark">O7</div>Admin</div>`+TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===tab?'on':''}">${t[1]}</button>`).join('')+'<button data-t="exit" style="margin-top:auto">← Back to store</button>';show(tab)}
+$('#side').onclick=async e=>{const t=e.target.dataset.t;if(!t)return;
+ if(t==='exit'){close('#dash');load();return}
+ if(t==='logout'){await api('/api/admin/logout',{method:'POST'}).catch(()=>{});csrf=null;close('#dash');toast('Logged out');return}
+ tab=t;dash()};
+async function show(t){const m=$('#dmain');try{cats=await api('/api/categories?all=1');await V[t](m)}catch(e){if(/login/i.test(e.message)){close('#dash');open('#login')}else toast(e.message,1)}}
+const catOpts=sel=>cats.map(c=>`<option value="${c.id}" ${c.id==sel?'selected':''}>${esc(c.icon)} ${esc(c.name)}</option>`).join('');
+const V={
+async overview(m){const a=await api('/api/admin/analytics'),g=a.by_group,n=k=>(g[k]||{count:0}).count,max=Math.max(1,...Object.values(g).map(x=>x.bytes));
+ m.innerHTML=`<h2>Overview</h2><div class="stats">${[['Files',a.files],['Applications',n('apps')],['Images',n('images')],['Videos',n('videos')],['Documents',n('documents')],['Downloads',a.downloads],['Storage used',bytes(a.bytes)]].map(x=>`<div class="glass stat"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('')}</div>
+ <div class="glass panel"><h3>Storage by type</h3><div class="bars" style="margin-bottom:1.6rem">${Object.entries(g).map(([k,v])=>`<div style="height:${Math.max(4,v.bytes/max*100)}%" title="${bytes(v.bytes)}"><span>${k}</span></div>`).join('')||'<span style="color:var(--tx2)">No files yet.</span>'}</div></div>
+ <div class="glass panel"><h3>Recent uploads</h3>${a.recent.map(r=>`<div class="row"><span class="g">${esc(r.name)}</span><span>${bytes(r.file_size)}</span></div>`).join('')||'<p class="meta">Nothing uploaded yet.</p>'}</div>
+ <div class="glass panel"><h3>Most downloaded</h3>${a.top.filter(r=>r.download_count).map(r=>`<div class="row"><span class="g">${esc(r.name)}</span><span>${r.download_count}</span></div>`).join('')||'<p class="meta">No downloads yet.</p>'}</div>`},
+upload(m){m.innerHTML=`<h2>Upload Files</h2><div class="glass panel"><div class="drop" id="drop" tabindex="0">Drag & drop files here, or tap to select<input type="file" id="fi" multiple hidden></div><p id="sel" class="meta" style="margin-top:.6rem"></p>
+ <label>File name (single file only)</label><input id="un"><label>Description</label><textarea id="ud" rows="3"></textarea><label>Category (auto-detected if empty)</label><select id="uc"><option value="">Auto</option>${catOpts()}</select>
+ <label>Thumbnail (single file, JPG/PNG/WEBP)</label><input type="file" id="ut" accept="image/jpeg,image/png,image/webp">
+ <div class="sw"><input type="checkbox" id="uf"><label for="uf" style="margin:0">Featured</label></div><div class="sw"><input type="checkbox" id="up" checked><label for="up" style="margin:0">Publish now (uncheck for draft)</label></div>
+ <div class="prog"><i id="pb"></i></div><p id="pt" class="meta"></p><div style="display:flex;gap:.6rem"><button class="btn" id="go">Upload</button><button class="btn ghost" id="retry" hidden>Retry</button></div></div>`;
+ let files=[];const set=l=>{files=[...l];$('#sel').textContent=files.map(f=>`${f.name} (${bytes(f.size)})`).join(', ')};
+ const d=$('#drop');d.onclick=()=>$('#fi').click();$('#fi').onchange=e=>set(e.target.files);
+ ['dragover','dragenter'].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(v=>d.addEventListener(v,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>set(e.dataTransfer.files));
+ const send=()=>{if(!files.length)return toast('Select at least one file.',1);const fd=new FormData();files.forEach(f=>fd.append('files',f));
+  fd.append('name',$('#un').value);fd.append('description',$('#ud').value);fd.append('category_id',$('#uc').value);fd.append('is_featured',$('#uf').checked?1:0);fd.append('is_published',$('#up').checked?1:0);if($('#ut').files[0])fd.append('thumbnail',$('#ut').files[0]);
+  const x=new XMLHttpRequest(),t0=Date.now();x.open('POST','/api/admin/upload');x.setRequestHeader('x-csrf-token',csrf);$('#go').disabled=true;$('#retry').hidden=true;
+  x.upload.onprogress=e=>{if(!e.lengthComputable)return;const p=e.loaded/e.total*100;$('#pb').style.width=p+'%';$('#pt').textContent=`${p.toFixed(0)}% · ${bytes(e.loaded/((Date.now()-t0)/1000))}/s`};
+  x.onload=()=>{$('#go').disabled=false;let j={};try{j=JSON.parse(x.responseText)}catch{}
+   if(x.status<300){toast(`Uploaded ${files.length} file(s).`);$('#pt').textContent='Upload complete.';files=[];$('#sel').textContent=''}else{$('#pt').textContent='Failed: '+(j.error||x.status);toast(j.error||'Upload failed',1);$('#retry').hidden=false}};
+  x.onerror=()=>{$('#go').disabled=false;$('#pt').textContent='Network error.';$('#retry').hidden=false};x.send(fd)};
+ $('#go').onclick=send;$('#retry').onclick=send},
+async files(m){m.innerHTML=`<h2>Manage Files</h2><div class="bar"><input id="mq" placeholder="Search" style="max-width:260px"><select id="mc"><option value="">All categories</option>${catOpts()}</select></div><div class="glass panel" id="ml"></div>`;
+ const run=async()=>{const r=await api('/api/admin/files?limit=100&q='+encodeURIComponent($('#mq').value)+'&category='+$('#mc').value);
+  $('#ml').innerHTML=r.files.map(f=>`<div class="row" data-id="${f.id}"><div class="g"><b>${esc(f.name)}</b><div class="meta">.${esc(f.extension)} · ${bytes(f.file_size)} · ${f.download_count} downloads${f.is_published?'':' · Draft'}</div></div>
+  <button class="btn ghost sm" data-a="ed">Edit</button><button class="btn ghost sm" data-a="ft">${f.is_featured?'Unfeature':'Feature'}</button><button class="btn ghost sm" data-a="pb">${f.is_published?'Unpublish':'Publish'}</button><button class="btn danger sm" data-a="del">Delete</button></div>`).join('')||'<p class="meta">No files found.</p>';
+  $('#ml').onclick=async e=>{const a=e.target.dataset.a,row=e.target.closest('.row');if(!a)return;const f=r.files.find(x=>x.id==row.dataset.id),u='/api/admin/files/'+f.id;
+   try{if(a==='ft')await api(u,{method:'PUT',body:{is_featured:!f.is_featured}});
+    else if(a==='pb')await api(u,{method:'PUT',body:{is_published:!f.is_published}});
+    else if(a==='del'){if(!confirm(`Delete "${f.name}" permanently? This cannot be undone.`))return;await api(u,{method:'DELETE'});toast('Deleted')}
+    else if(a==='ed'){$('#mb').innerHTML=`<h2>Edit file</h2><label>Name</label><input id="en" value="${esc(f.name)}"><label>Description</label><textarea id="ed" rows="3">${esc(f.description)}</textarea><label>Category</label><select id="ec">${catOpts(f.category_id)}</select><label>Replace thumbnail</label><input type="file" id="et" accept="image/*"><div style="display:flex;gap:.6rem;margin-top:1rem"><button class="btn" id="es">Save changes</button><button class="btn ghost" data-close>Cancel</button></div>`;open('#m');
+     $('#es').onclick=async()=>{try{const fd=new FormData();fd.append('name',$('#en').value);fd.append('description',$('#ed').value);fd.append('category_id',$('#ec').value);if($('#et').files[0])fd.append('thumbnail',$('#et').files[0]);await api(u,{method:'PUT',body:fd});close('#m');toast('Saved');run()}catch(er){toast(er.message,1)}};return}
+    run()}catch(er){toast(er.message,1)}}};
+ $('#mq').oninput=run;$('#mc').onchange=run;run()},
+cats(m){m.innerHTML=`<h2>Categories</h2><div class="glass panel">${cats.map(c=>`<div class="row" data-id="${c.id}"><span class="g">${esc(c.icon)} <b>${esc(c.name)}</b> <span class="meta">${c.file_count} files${c.is_visible?'':' · Hidden'}</span></span><button class="btn ghost sm" data-a="ed">Edit</button><button class="btn ghost sm" data-a="vis">${c.is_visible?'Hide':'Show'}</button><button class="btn danger sm" data-a="del">Delete</button></div>`).join('')}</div>
+ <div class="glass panel"><h3>New category</h3><label>Name</label><input id="cn"><label>Icon (emoji)</label><input id="ci" value="📁"><label>Description</label><input id="cd"><br><br><button class="btn" id="ca">Create category</button></div>`;
+ $('#ca').onclick=async()=>{try{await api('/api/admin/categories',{method:'POST',body:{name:$('#cn').value,icon:$('#ci').value,description:$('#cd').value}});toast('Category created');show('cats')}catch(e){toast(e.message,1)}};
+ m.querySelector('.panel').onclick=async e=>{const a=e.target.dataset.a;if(!a)return;const c=cats.find(x=>x.id==e.target.closest('.row').dataset.id),u='/api/admin/categories/'+c.id;
+  try{if(a==='del'){if(!confirm(`Delete "${c.name}"? Its files move to Other Files.`))return;await api(u,{method:'DELETE'})}
+   else if(a==='vis')await api(u,{method:'PUT',body:{...c,is_visible:!c.is_visible}});
+   else{const n=prompt('Category name',c.name);if(!n)return;const i=prompt('Icon',c.icon),d=prompt('Description',c.description||'');await api(u,{method:'PUT',body:{...c,name:n,icon:i||c.icon,description:d||''}})}
+   show('cats')}catch(er){toast(er.message,1)}}},
+async settings(m){const a=await api('/api/admin/analytics');
+ m.innerHTML=`<h2>Settings</h2><div class="glass panel"><label>Website name</label><input id="sn" value="${esc(a.website_name)}"><label>Accent color</label><input id="sa" type="color" value="${esc(a.accent)}" style="height:48px"><label>Maximum file size (MB)</label><input id="sm" type="number" min="1" value="${Math.round(a.max_file_size/1048576)}"><p class="meta">Storage used: ${bytes(a.bytes)} across ${a.files} files.</p><br><button class="btn" id="ss">Save settings</button></div>
+ <div class="glass panel"><h3>Change password</h3><label>Current password</label><input id="p1" type="password" autocomplete="current-password"><label>New password (8+ characters)</label><input id="p2" type="password" autocomplete="new-password"><br><br><button class="btn" id="sp">Change password</button></div>`;
+ $('#ss').onclick=async()=>{try{await api('/api/admin/settings',{method:'PUT',body:{website_name:$('#sn').value,accent:$('#sa').value,max_file_mb:$('#sm').value}});toast('Settings saved');boot()}catch(e){toast(e.message,1)}};
+ $('#sp').onclick=async()=>{try{await api('/api/admin/password',{method:'POST',body:{current:$('#p1').value,next:$('#p2').value}});$('#p1').value=$('#p2').value='';toast('Password changed')}catch(e){toast(e.message,1)}}}
+};
+load();
+</script></body></html>
